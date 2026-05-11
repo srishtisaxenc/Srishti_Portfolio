@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Srishti Saxena | Software Developer</title>
+  <meta name="description" content="Srishti Saxena portfolio - Java, Spring Boot, React, LDAP, IAM, SSL, and secure application development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg2: #0d1b2f;
+      --surface: rgba(255,255,255,0.06);
+      --surface-2: rgba(255,255,255,0.03);
+      --text: #eef4ff;
+      --muted: #a9b7d6;
+      --accent: #67e8f9;
+      --accent-2: #8b5cf6;
+      --accent-3: #22c55e;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(103,232,249,0.12), transparent 25%),
+        radial-gradient(circle at 85% 15%, rgba(139,92,246,0.16), transparent 22%),
+        radial-gradient(circle at 50% 100%, rgba(34,197,94,0.10), transparent 26%),
+        linear-gradient(180deg, #06101d 0%, #091626 45%, #0d1728 100%);
+      line-height: 1.7;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(calc(100% - 32px), var(--max)); margin: 0 auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(4,10,20,0.72);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 0;
+    }
+    .brand {
+      font-weight: 800; letter-spacing: 0.4px; font-size: 1.05rem;
+    }
+    .nav-links {
+      display: flex; gap: 20px; flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted); font-size: 0.95rem; transition: 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .hero {
+      padding: 84px 0 42px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+      padding: 10px 14px; border-radius: 999px; color: var(--accent);
+      box-shadow: var(--shadow); font-size: 0.95rem;
+    }
+    h1 {
+      font-size: clamp(2.6rem, 5vw, 4.9rem);
+      line-height: 1.02; letter-spacing: -2px; margin: 18px 0 18px;
+      max-width: 760px;
+    }
+    .lead {
+      color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.18rem);
+      max-width: 760px;
+    }
+    .cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+    .btn {
+      padding: 13px 20px; border-radius: 16px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface);
+      transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), #b8fff7);
+      color: #07111f; border: none;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card { padding: 24px; }
+    .stat-grid { display: grid; gap: 14px; }
+    .stat {
+      padding: 16px; border-radius: 18px; background: var(--surface-2); border: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat strong { display: block; margin-bottom: 6px; font-size: 1rem; }
+    .section { padding: 34px 0; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -1px;
+    }
+    .section-copy { color: var(--muted); max-width: 720px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+    .panel { padding: 24px; }
+    .timeline-item + .timeline-item { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .meta { color: var(--accent); font-size: 0.92rem; margin-bottom: 6px; }
+    .role { font-size: 1.3rem; font-weight: 800; }
+    .company { color: var(--muted); margin-bottom: 10px; }
+    ul { padding-left: 18px; }
+    li { margin: 8px 0; color: var(--muted); }
+    .project-card h3, .skill-card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .project-card p, .skill-card p { color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .tag {
+      padding: 8px 12px; border-radius: 999px; font-size: 0.84rem;
+      background: rgba(103,232,249,0.10); color: #d8fbff;
+      border: 1px solid rgba(103,232,249,0.18);
+    }
+    .highlight {
+      background: linear-gradient(90deg, rgba(103,232,249,0.18), rgba(139,92,246,0.16));
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 22px; padding: 20px;
+    }
+    .achievement, .cert {
+      padding: 16px 18px; border-radius: 18px; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .achievement + .achievement, .cert + .cert { margin-top: 14px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .contact-card { padding: 22px; text-align: center; }
+    .contact-card strong { display: block; margin-bottom: 6px; }
+    .muted { color: var(--muted); }
+    .footer {
+      padding: 44px 0 60px; text-align: center; color: var(--muted);
+    }
+    .glow {
+      position: absolute; inset: auto auto 0 0; width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(103,232,249,0.16), transparent 60%);
+      filter: blur(20px); pointer-events: none;
+    }
+    @media (max-width: 920px) {
+      .hero-grid, .grid-2, .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .nav-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .hero { padding-top: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">Srishti Saxena</a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="glow"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Software Developer • Java • Spring Boot • React • Security</div>
+          <h1>I build secure, practical, and scalable web applications.</h1>
+          <p class="lead">
+            I am Srishti Saxena, a Computer Science graduate from VIT Bhopal. My work focuses on backend engineering,
+            secure authentication, LDAP integration, REST APIs, SSL and HTTPS configuration, and modern web interfaces.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="#projects">Explore Projects</a>
+            <a class="btn" href="mailto:srishtisaxena.ind@gmail.com">Hire Me</a>
+          </div>
+        </div>
+        <div class="card hero-card">
+          <div class="stat-grid">
+            <div class="stat"><strong>Education</strong>B.Tech in Computer Science and Engineering, VIT Bhopal, CGPA 8.03</div>
+            <div class="stat"><strong>Experience</strong>Inspirit Vision trainee and Salesforce developer externship</div>
+            <div class="stat"><strong>Core Strength</strong>Spring Boot, ReactJS, MySQL, LDAP, IAM, HTTPS</div>
+            <div class="stat"><strong>Focus Area</strong>Secure application architecture and full stack development</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">About Me</h2>
+            <p class="section-copy">I like building systems that solve real business problems while staying reliable, secure, and easy to use.</p>
+          </div>
+        </div>
+        <div class="card panel">
+          <p class="lead" style="max-width: 100%;">
+            During my work and training, I have worked on LDAP based authentication, SSL setup, secure reverse proxy configuration,
+            Spring Boot backends, React frontends, MySQL integrations, and Linux server administration. I enjoy turning complex technical
+            requirements into working products with clean implementation and strong security fundamentals.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Experience</h2>
+            <p class="section-copy">Hands on experience across IAM concepts, backend services, API integration, and enterprise style development.</p>
+          </div>
+        </div>
+        <div class="card panel">
+          <div class="timeline-item">
+            <div class="meta">May 2025 - August 2025</div>
+            <div class="role">Trainee</div>
+            <div class="company">Inspirit Vision</div>
+            <ul>
+              <li>Worked with LDAP for user management, SSL and LDAPS setup, and role based access control.</li>
+              <li>Built Spring Boot projects integrating JDBC, MySQL, and REST APIs.</li>
+              <li>Implemented HTTPS using self signed certificates, keystore, truststore, and Apache reverse proxy.</li>
+              <li>Practiced Linux administration including SSH, permissions, firewall rules, and process management.</li>
+              <li>Understood IAM concepts and contributed to secure authentication flows.</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <div class="meta">May 2023 - July 2023</div>
+            <div class="role">Developer Extern</div>
+            <div class="company">Salesforce</div>
+            <ul>
+              <li>Developed full stack components using Lightning Web Components and Apex REST APIs.</li>
+              <li>Improved system efficiency by 80 percent through automation of report tracking and data cleanup.</li>
+              <li>Worked on API integration, testing, and data visualization inside Salesforce components.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-copy">Projects aligned with backend development, access control, secure communication, and real world CRUD workflows.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card panel project-card">
+            <h3>Weather Portal</h3>
+            <p>Secure demo project developed during IAM training.</p>
+            <ul>
+              <li>Built a Spring Boot REST API integrated with LDAP authentication and SSL HTTPS.</li>
+              <li>Fetched live weather data and displayed it through a React frontend.</li>
+              <li>Configured Apache as reverse proxy for secure application access.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Spring Boot</span>
+              <span class="tag">ReactJS</span>
+              <span class="tag">LDAP</span>
+              <span class="tag">SSL</span>
+              <span class="tag">Apache</span>
+            </div>
+          </article>
+          <article class="card panel project-card">
+            <h3>Employee Administration Portal</h3>
+            <p>Secure employee management platform with role based access.</p>
+            <ul>
+              <li>Implemented admin and user permissions with restricted employee operations.</li>
+              <li>Created create, update, delete, and search employee workflows.</li>
+              <li>Used Spring Boot with JDBC and MySQL on the backend and ReactJS on the frontend.</li>
+              <li>Secured the entire system with LDAP and HTTPS.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Java</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">REST API</span>
+              <span class="tag">LDAP</span>
+              <span class="tag">HTTPS</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Skills</h2>
+            <p class="section-copy">Balanced across software engineering, backend systems, infrastructure basics, and application security.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card panel skill-card"><h3>Programming</h3><p>Java, C++</p></div>
+          <div class="card panel skill-card"><h3>Frontend</h3><p>HTML, CSS, JavaScript, ReactJS, NodeJS</p></div>
+          <div class="card panel skill-card"><h3>Backend</h3><p>Spring Boot, JDBC, REST API, LDAP</p></div>
+          <div class="card panel skill-card"><h3>Database</h3><p>MySQL, SQL Normalization</p></div>
+          <div class="card panel skill-card"><h3>Security</h3><p>SSL, HTTPS, IAM, certificates, Apache reverse proxy</p></div>
+          <div class="card panel skill-card"><h3>Tools</h3><p>Git, Linux permissions, SSH, networking, Apache HTTP Server, cloud basics</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Certifications</h2>
+                <p class="section-copy">Learning backed by formal training in machine learning and cloud computing.</p>
+              </div>
+            </div>
+            <div class="card panel">
+              <div class="cert">Machine Learning Certification at IIT Kanpur</div>
+              <div class="cert">Machine Learning Certification on Coursera</div>
+              <div class="cert">Google Cloud Computing Certification</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Achievements</h2>
+                <p class="section-copy">Proof of initiative, problem solving, and mentoring ability.</p>
+              </div>
+            </div>
+            <div class="card panel">
+              <div class="achievement">Selected in the top 150 out of 10,000 plus participants at Myntra HackerRamp WeForShe for the collaborative shopping idea.</div>
+              <div class="achievement">Student Mentor at M SHACK organized by Microsoft.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Let us connect</h2>
+            <p class="section-copy">Available for software development roles, backend engineering opportunities, and secure web platform work.</p>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="card contact-card"><strong>Email</strong><div class="muted">srishtisaxena.ind@gmail.com</div></div>
+          <div class="card contact-card"><strong>Phone</strong><div class="muted">+91 9685799240</div></div>
+          <div class="card contact-card"><strong>Education</strong><div class="muted">VIT Bhopal, B.Tech CSE</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Built from scratch from resume details of Srishti Saxena.</div>
+  </footer>
+</body>
+</html>
